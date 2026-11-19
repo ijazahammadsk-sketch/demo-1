@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Application</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f2f5fb; color: #172033; }
+    .wrap { max-width: 650px; margin: 45px auto; padding: 0 18px; }
+    .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 8px 28px #17203312; }
+    h1 { margin-top: 0; color: #174ea6; }
+    p { color: #64748b; }
+    label { display: block; margin: 16px 0 7px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+    button { width: 100%; margin-top: 22px; padding: 14px; border: 0; border-radius: 8px; background: #174ea6; color: white; font-size: 16px; cursor: pointer; }
+    button:hover { background: #123d82; }
+    .success, .error { padding: 12px; border-radius: 8px; margin: 16px 0; }
+    .success { background: #dcfce7; color: #166534; }
+    .error { background: #fee2e2; color: #991b1b; }
+    .link { display: inline-block; margin-top: 18px; color: #174ea6; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Course Application Form</h1>
+      <p>Enter your details to apply for a course.</p>
+      {% if message %}<div class="success">{{ message }}</div>{% endif %}
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      <form method="POST">
+        <label for="student_name">Student Name</label>
+        <input id="student_name" name="student_name" required maxlength="120" placeholder="Enter your full name">
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" name="email" required maxlength="255" placeholder="you@example.com">
+
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" required maxlength="30" placeholder="Enter your phone number">
+
+        <label for="qualification">Highest Qualification</label>
+        <select id="qualification" name="qualification" required>
+          <option value="">Select qualification</option>
+          <option>10th</option><option>Intermediate / 12th</option>
+          <option>Diploma</option><option>Bachelor's Degree</option>
+          <option>Master's Degree</option><option>Other</option>
+        </select>
+
+        <label for="course">Select Course</label>
+        <select id="course" name="course" required>
+          <option value="">Choose a course</option>
+          <option>Python Programming</option><option>Java Full Stack</option>
+          <option>DevOps Engineering</option><option>Artificial Intelligence and Machine Learning</option>
+          <option>AWS Cloud Computing</option>
+        </select>
+
+        <label for="course_mode">Course Mode</label>
+        <select id="course_mode" name="course_mode" required>
+          <option value="">Choose mode</option>
+          <option>Online</option><option>Offline</option>
+        </select>
+
+        <button type="submit">Submit Application</button>
+      </form>
+      <a class="link" href="/applications">View submitted applications</a>
+    </section>
+  </main>
+</body>
+</html>

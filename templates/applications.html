@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submitted Applications</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 35px; background: #f2f5fb; color: #172033; }
+    .card { background: white; padding: 24px; border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 11px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #eff6ff; }
+    a { color: #174ea6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Submitted Course Applications</h1>
+    {% if applications %}
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Qualification</th><th>Course</th><th>Mode</th><th>Submitted</th></tr></thead>
+      <tbody>
+      {% for item in applications %}
+        <tr>
+          <td>{{ item.id }}</td><td>{{ item.student_name }}</td><td>{{ item.email }}</td>
+          <td>{{ item.phone }}</td><td>{{ item.qualification }}</td>
+          <td>{{ item.course }}</td><td>{{ item.course_mode }}</td><td>{{ item.created_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No applications have been submitted yet.</p>
+    {% endif %}
+    <p><a href="/">Back to application form</a></p>
+  </div>
+</body>
+</html>
